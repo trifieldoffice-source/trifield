@@ -55,16 +55,6 @@ ul, ol { padding: 0; list-style: none; }
 body.is-locked { overflow: hidden; }
 .en { font-family: var(--font-en); }
 
-/* ========== 背景（画面に固定。WebGL が使えなければ静止画の帯） ========== */
-.bg { position: fixed; inset: 0; z-index: -1; }
-.bg canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s var(--ease); }
-.bg canvas.is-ready { opacity: 1; }
-.bg-fallback {
-  display: none; position: absolute; inset: 0;
-  background: linear-gradient(160deg, var(--color-bg) 0 38%, var(--pastel-sky) 38% 44%, var(--color-bg) 44% 50%, var(--pastel-mint) 50% 55%, var(--color-bg) 55% 61%, var(--color-primary) 61% 63%, var(--color-bg) 63% 70%, var(--pastel-lavender) 70% 76%, var(--color-bg) 76%);
-}
-.no-webgl .bg-fallback { display: block; }
-
 /* ========== ヘッダー ========== */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
@@ -92,7 +82,7 @@ body.is-locked { overflow: hidden; }
 }
 .drawer.is-open { opacity: 1; visibility: visible; }
 .drawer .d-link { font-family: var(--font-head); font-weight: 700; font-size: 22px; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
-.drawer .btn { margin-top: 16px; width: 100%; justify-content: space-between; }
+.drawer .btn { margin-top: 16px; width: 100%; }
 @media (max-width: 1023px) {
   .gnav { display: none; }
   .menu-btn { display: block; }
@@ -102,22 +92,16 @@ body.is-locked { overflow: hidden; }
 /* ========== ボタン ========== */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  height: 52px; padding: 0 12px 0 28px; border-radius: 999px;
+  height: 52px; padding: 0 28px; border-radius: 999px;
   font-family: var(--font-body); font-weight: 700; font-size: 15px; letter-spacing: .06em;
   text-decoration: none; white-space: nowrap; cursor: pointer; border: 0;
   transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
 }
-.btn .arrow { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: transform .35s var(--ease); }
-.btn .arrow svg { width: 14px; height: 14px; }
 .btn:hover { transform: translateY(-2px); }
-.btn:hover .arrow { transform: translateX(4px); }
 .btn-primary { background: var(--color-primary); color: var(--color-text); box-shadow: 0 10px 24px -12px rgba(255, 122, 51, .8); }
-.btn-primary .arrow { background: var(--color-text); color: #fff; }
 .btn-primary:hover { background: var(--color-primary-hover); }
 .btn-secondary { background: rgba(255, 255, 255, .9); color: var(--color-text); box-shadow: inset 0 0 0 1.5px var(--color-text); }
-.btn-secondary .arrow { box-shadow: inset 0 0 0 1.5px var(--color-text); }
-.btn-sm { height: 42px; font-size: 13px; padding: 0 8px 0 20px; }
-.btn-sm .arrow { width: 26px; height: 26px; }
+.btn-sm { height: 42px; font-size: 13px; padding: 0 20px; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
 .text-link span { border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
 .text-link svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
@@ -190,7 +174,7 @@ h1, h2, h3, .problem-answer, .why-mock, .plan .for { word-break: auto-phrase; te
 }
 @media (max-width: 767px) {
   .hero-panel { padding: 28px 22px; border-radius: 24px; }
-  .hero .actions .btn { flex: 1 1 100%; justify-content: space-between; }
+  .hero .actions .btn { flex: 1 1 100%; }
   .badge { width: 96px; height: 96px; font-size: 12px; left: 2%; bottom: 4%; }
   .badge b { font-size: 20px; }
   .hero-stage { aspect-ratio: 1 / 1; }
@@ -344,7 +328,6 @@ h1, h2, h3, .problem-answer, .why-mock, .plan .for { word-break: auto-phrase; te
   }
   .sp-cta.is-shown { translate: 0 0; }
   .sp-cta .btn { height: 48px; font-size: 14px; padding: 0 16px; justify-content: center; }
-  .sp-cta .btn .arrow { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

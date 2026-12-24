@@ -4,7 +4,12 @@
 
   // ヘッダー：少しスクロールしたら半透明の地
   const header = document.querySelector('.site-header');
-  const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 24);
+  const top = document.querySelector('.hero');
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (top) header.classList.toggle('on-hero', window.scrollY < top.offsetHeight - header.offsetHeight); // 青い画面の上では白い文字
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
