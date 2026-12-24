@@ -9,7 +9,7 @@ br.sp { display: none; }
 
 /* ---------- 青い地と方眼（最初の画面と、最後の呼びかけ） ---------- */
 :root {
-  --pale: #EAF2FC; --pale-line: rgba(33, 80, 154, .1); --note-yellow: #FFEC9A; --note-blue: #BBDAF7; --route: #FF7A33;
+  --pale: #EAF2FC; --pale-line: rgba(33, 80, 154, .1); --note-yellow: #FFEC9A; --note-blue: #BBDAF7; --route: #FF7A33; --line-green: #06C755; --line-green-hover: #05B34C;
   --sea: #21509A; --sea-line: rgba(255, 255, 255, .14); --sea-text: #DCE8FA;
   --sea-grid:
     linear-gradient(var(--sea-line) 1px, transparent 1px) 0 0 / 48px 48px,
@@ -290,7 +290,8 @@ br.sp { display: none; }
 .contact-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 56px); max-width: 920px; margin: 0 auto; padding: clamp(28px, 4.4vw, 56px); border-radius: 32px; background: #fff; box-shadow: var(--shadow-panel); border-top: 6px solid var(--color-primary); }
 .b-contact .b-giant { font-size: clamp(28px, 3.4vw, 42px); }
 .contact-text p { margin-top: 12px; color: var(--color-text-muted); }
-.contact-btn { margin-top: 24px; height: 60px; padding: 0 44px; font-size: 18px; }
+.contact-btn { margin-top: 24px; height: 60px; padding: 0 44px; font-size: 18px; background: var(--line-green); box-shadow: 0 10px 24px -12px rgba(6, 199, 85, .8); }
+.contact-btn:hover { background: var(--line-green-hover); }
 @media (max-width: 767px) { .contact-btn { width: 100%; } }
 .contact-text dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; margin-top: 20px; font-size: 14px; }
 .contact-text dt { font-weight: 700; }
