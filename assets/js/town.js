@@ -3,13 +3,12 @@
   const canvas = document.getElementById('town');
   if (!canvas) return;
   const stage = canvas.parentElement;
-  const card = stage.querySelector('.town-card');
   const chips = [...stage.querySelectorAll('[data-to]')].map((el) => ({
     el, to: el.dataset.to.split(',').map(Number), show: +el.dataset.show, line: document.getElementById(el.dataset.line),
   }));
   const gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true });
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const still = () => { stage.classList.add('is-still'); card.classList.add('on'); };
+  const still = () => { stage.classList.add('is-still'); };
   if (!gl) { still(); return; }
   let dead = false;
   canvas.addEventListener('webglcontextlost', () => { dead = true; still(); });
@@ -320,7 +319,6 @@
       c.line.setAttribute('x1', tx > right ? right : left); c.line.setAttribute('y1', r.top - box0.top + r.height / 2);
       c.line.setAttribute('x2', tx); c.line.setAttribute('y2', ty);
     }
-    card.classList.toggle('on', t > +card.dataset.show);
   }
 
   new ResizeObserver(() => { resize(); draw(last); }).observe(canvas);
