@@ -451,3 +451,29 @@ br.sp { display: none; }
 
 /* ---------- 角は直角にそろえる（.real＝実物に似せた見本の画面だけは、実物どおりの丸みを残す） ---------- */
 *:not(.real, .real *) { border-radius: 0 !important; }
+
+/* ---------- 見本（12/27 追加） ---------- */
+.b-sample { padding-bottom: clamp(72px, 9vw, 112px); }
+.is-diag { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; background-image: url(../img/bg-digital-light.svg); }
+.is-diag figure { display: grid; gap: 12px; }
+.is-diag figcaption { width: fit-content; padding: 4px 14px; background: #fff; border-left: 6px solid var(--route); font-size: 15px; font-weight: 700; line-height: 1.6; }
+.ba-wrap { background: #fff; border: 3px solid var(--sea); }
+.ba { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ba th, .ba td { padding: 16px 22px; font-size: 16px; line-height: 1.6; text-align: left; vertical-align: middle; word-break: auto-phrase; }
+.ba thead th { padding-top: 14px; padding-bottom: 14px; font-family: var(--font-head); font-size: 18px; }
+.ba thead th:nth-child(1) { width: 24%; background: var(--pale); }
+.ba thead th:nth-child(2) { width: 34%; background: #E7EBF0; color: #46586F; }
+.ba thead th:nth-child(3) { background: var(--sea); color: #fff; }
+.ba tbody th { background: var(--pale); font-weight: 700; }
+.ba tbody td:nth-child(2) { color: #5B6B80; background: #F5F7FA; }
+.ba tbody td:nth-child(3) { font-weight: 700; color: var(--sea); background: #fff; }
+.ba tbody tr + tr > * { border-top: 1px solid rgba(33, 80, 154, .18); }
+.contact-text .contact-calm { margin-top: 14px; width: fit-content; padding: 6px 14px; background: var(--pale); color: var(--color-text); font-size: 15px; font-weight: 700; }
+@media (max-width: 767px) {
+  .is-diag { grid-template-columns: minmax(0, 1fr); }
+  .ba th, .ba td { padding: 12px 10px; font-size: 14px; }
+  .ba thead th { font-size: 15px; }
+  .ba thead th:nth-child(1) { width: 30%; }
+  .ba thead th:nth-child(2) { width: 31%; }
+  .contact-text .contact-calm { margin-left: auto; margin-right: auto; }
+}
